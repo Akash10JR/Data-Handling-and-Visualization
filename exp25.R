@@ -1,0 +1,15 @@
+library(ggplot2)
+
+df <- data.frame(
+  ProductID = 1:5,
+  ProductName = c("Product A", "Product B", "Product C", "Product D", "Product E"),
+  Quantity = c(250, 175, 300, 200, 220)
+)
+
+ggplot(df, aes(x = ProductName, y = Quantity, fill = ProductName)) +
+  geom_bar(stat = "identity") +
+  labs(title = "Quantity of Each Product in Inventory",
+       x = "Product Name",
+       y = "Quantity") +
+  theme_minimal() +
+  theme(legend.position = "none")
